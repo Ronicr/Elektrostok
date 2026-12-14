@@ -1,0 +1,40 @@
+PETUNJUK PAKET GABUNGAN ELEKTROSTOK (INCREMENT 1–3)
+
+Paket ini menggabungkan file proyek khusus ElektroStok dengan urutan:
+Increment 1 → Increment 2 → Increment 3.
+File yang diperbarui memakai versi dari increment yang lebih baru. File Increment 2
+seperti DocumentNumber.php, migration document_sequences, config/store.php,
+dan tampilan invoice tetap dipertahankan karena masih diperlukan oleh kode aplikasi.
+
+PENTING: Paket ini adalah paket file aplikasi/overlay, BUKAN kerangka Laravel lengkap.
+Ketiga ZIP sumber tidak menyertakan file inti seperti artisan, composer.json,
+composer.lock, dan .gitignore, serta tidak menyertakan dependensi vendor.
+
+CARA MENGGUNAKAN:
+1. Gunakan folder proyek Laravel 12 yang lengkap (yang memiliki artisan dan composer.json).
+   Bila belum punya, buat dulu melalui Composer:
+       composer create-project laravel/laravel:^12.0 elektrostok
+2. Ekstrak seluruh isi ZIP gabungan ini ke folder proyek Laravel tersebut.
+   Bila Windows bertanya, pilih Replace/Timpa untuk file yang namanya sama.
+3. Jangan menimpa atau mengunggah file .env lokal Anda. Pastikan .gitignore proyek
+   mengecualikan .env, /vendor, /node_modules, dan *.zip.
+4. Di terminal pada folder proyek, jalankan:
+       composer install
+       copy .env.example .env
+       php artisan key:generate
+   Catatan: jalankan perintah copy hanya jika file .env belum ada; jangan timpa .env
+   yang sudah berisi konfigurasi lokal Anda.
+5. Buat database db_elektrostok di phpMyAdmin, lalu sesuaikan DB_* pada .env.
+6. Jalankan pemeriksaan dari README.md dan docs/PENGUJIAN_INCREMENT2.md.
+
+PERHATIAN DATA:
+Perintah `php artisan migrate:fresh --seed` menghapus seluruh tabel/data pada database
+terpilih. Gunakan hanya jika Anda memang ingin mengosongkan database lokal.
+
+STATUS PEMERIKSAAN PAKET:
+- Arsip sumber berhasil dibaca dan CRC diperiksa.
+- File digabung dengan overlay berurutan 1, 2, lalu 3.
+- Sintaks file PHP diperiksa terpisah menggunakan PHP CLI.
+- Pengujian Laravel (php artisan test), migration, dan tampilan Blade belum dapat
+  dijalankan dari paket overlay ini saja; perlu folder Laravel lengkap + Composer
+  dependencies + konfigurasi database lokal.

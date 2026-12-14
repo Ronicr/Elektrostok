@@ -1,0 +1,18 @@
+RINGKASAN PENGGABUNGAN ELEKTROSTOK
+
+Sumber (urutan overlay):
+1. ElektroStok_Increment1.zip
+2. ElektroStok_Increment2 (1).zip
+3. ElektroStok_Increment3.zip
+
+Jumlah file hasil gabungan (sebelum file petunjuk): 122
+Jumlah path yang isinya ditimpa oleh increment berikutnya: 61
+
+File Increment 2 yang tetap dipertahankan karena tidak ada di ZIP Increment 3:
+- app/Services/DocumentNumber.php
+- config/store.php
+- database/migrations/2026_11_22_000006_create_document_sequences_table.php
+- public/assets/css/invoice.css
+- resources/views/sales/invoice.blade.php
+
+File inti Laravel artisan/composer.json/composer.lock/.gitignore tidak termasuk dalam ZIP sumber.
